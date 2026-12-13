@@ -1,0 +1,91 @@
+:root{
+  --hijau:#0f766e; --hijau-tua:#0b5750; --hijau-muda:#e6f4f1;
+  --teks:#1f2933; --abu:#64748b; --garis:#e2e8f0; --bg:#f6f8fa;
+  --merah:#dc2626; --kuning:#d97706; --biru:#2563eb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--bg);line-height:1.5}
+a{color:var(--hijau);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Navbar */
+.nav{background:#fff;border-bottom:1px solid var(--garis);padding:0 24px;display:flex;align-items:center;gap:20px;height:60px;position:sticky;top:0;z-index:10}
+.brand{font-weight:700;font-size:1.15rem;color:var(--hijau)}
+.nav .spacer{flex:1}
+.nav a.link{color:var(--teks);font-size:.95rem}
+.nav a.link.aktif{color:var(--hijau);font-weight:600}
+
+/* Layout */
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 60px)}
+.side{background:#fff;border-right:1px solid var(--garis);padding:16px 10px}
+.side a{display:block;padding:10px 14px;border-radius:8px;color:var(--teks);margin-bottom:2px}
+.side a:hover{background:var(--hijau-muda);text-decoration:none}
+.side a.aktif{background:var(--hijau);color:#fff}
+.main{padding:24px;min-width:0}
+h1{margin:0 0 4px;font-size:1.5rem} h2{font-size:1.1rem;margin:0 0 12px}
+.sub{color:var(--abu);margin:0 0 20px}
+
+/* Kartu & grid */
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:18px}
+.stat .angka{font-size:2rem;font-weight:700;color:var(--hijau)}
+.stat .label{color:var(--abu);font-size:.9rem}
+
+/* Tabel */
+.tabel-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--garis);vertical-align:top}
+th{background:var(--hijau-muda);color:var(--hijau-tua);font-weight:600;white-space:nowrap}
+tr:hover td{background:#fafcfb}
+.kosong{text-align:center;color:var(--abu);padding:30px}
+
+/* Tombol & form */
+.btn{display:inline-block;background:var(--hijau);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:.92rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--hijau-tua);text-decoration:none}
+.btn.kecil{padding:5px 10px;font-size:.82rem}
+.btn.abu{background:#e2e8f0;color:var(--teks)} .btn.abu:hover{background:#cbd5e1}
+.btn.merah{background:var(--merah)} .btn.merah:hover{background:#b91c1c}
+.btn.besar{padding:13px 26px;font-size:1.02rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hijau-muda);border-color:var(--hijau)}
+textarea{min-height:90px;resize:vertical}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.bar form{display:flex;gap:8px;flex:1;min-width:200px}
+.form-card{max-width:640px}
+.aksi{white-space:nowrap}
+.aksi form{display:inline-block;margin:0 0 0 4px}
+
+/* Badge status */
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.b-Menunggu{background:#fef3c7;color:#92400e}
+.b-Dikonfirmasi{background:#dbeafe;color:#1e40af}
+.b-Selesai{background:#d1fae5;color:#065f46}
+.b-Batal{background:#fee2e2;color:#991b1b}
+
+/* Flash */
+.flash{padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.93rem}
+.flash.ok{background:#d1fae5;color:#065f46}
+.flash.error{background:#fee2e2;color:#991b1b}
+.flash.warn{background:#fef3c7;color:#92400e}
+
+/* Landing page */
+.hero{background:linear-gradient(135deg,var(--hijau),#14b8a6);color:#fff;padding:70px 20px;text-align:center}
+.hero h1{font-size:2.4rem;margin-bottom:10px}
+.hero p{font-size:1.1rem;opacity:.95;max-width:620px;margin:0 auto 26px}
+.hero .btn{background:#fff;color:var(--hijau);font-weight:700}
+.fitur{padding:40px 0}
+.fitur .card{text-align:center}
+.fitur .ikon{font-size:2rem}
+.footer{text-align:center;color:var(--abu);padding:26px;font-size:.88rem}
+.login-box{max-width:380px;margin:60px auto}
+
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .side{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--garis);padding:8px}
+  .side a{white-space:nowrap}
+  .hero h1{font-size:1.7rem}
+}

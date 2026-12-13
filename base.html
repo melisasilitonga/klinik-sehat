@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Klinik Sehat Cloud{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('index') }}">🏥 Klinik Sehat Cloud</a>
+    <span class="spacer"></span>
+    {% if user %}
+      <span style="color:var(--abu);font-size:.9rem">{{ user }} ({{ role }})</span>
+      <a class="link" href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a class="btn kecil abu" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a class="link" href="{{ url_for('daftar_online') }}">Daftar Online</a>
+      <a class="btn kecil" href="{{ url_for('login') }}">Login Petugas</a>
+    {% endif %}
+  </nav>
+
+  {% block body %}
+  <div class="app">
+    <aside class="side">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'aktif' if request.endpoint=='dashboard' }}">📊 Dashboard</a>
+      {% for key, e in entities.items() %}
+        <a href="{{ url_for('daftar', entitas=key) }}" class="{{ 'aktif' if request.view_args and request.view_args.get('entitas')==key }}">{{ e.ikon }} {{ e.judul }}</a>
+      {% endfor %}
+    </aside>
+    <main class="main">
+      {% with pesan = get_flashed_messages(with_categories=true) %}
+        {% for kat, isi in pesan %}<div class="flash {{ kat }}">{{ isi }}</div>{% endfor %}
+      {% endwith %}
+      {% block konten %}{% endblock %}
+    </main>
+  </div>
+  {% endblock %}
+</body>
+</html>

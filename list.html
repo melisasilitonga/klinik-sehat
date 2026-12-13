@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block judul %}{{ cfg.judul }} - Klinik Sehat Cloud{% endblock %}
+{% block konten %}
+<h1>{{ cfg.ikon }} {{ cfg.judul }}</h1>
+<p class="sub">{{ baris|length }} data ditemukan.</p>
+
+<div class="bar">
+  <form method="get">
+    <input name="q" value="{{ cari }}" placeholder="Cari data...">
+    <button class="btn abu" type="submit">Cari</button>
+  </form>
+  <a class="btn" href="{{ url_for('tambah', entitas=key) }}">+ Tambah Data</a>
+</div>
+
+<div class="card tabel-wrap">
+  <table>
+    <tr>
+      {% for k, label in cfg.kolom %}<th>{{ label }}</th>{% endfor %}
+      <th>Aksi</th>
+    </tr>
+    {% for r in baris %}
+    <tr>
+      {% for k, label in cfg.kolom %}
+        <td>
+          {% if k == 'status' %}<span class="badge b-{{ r[k] }}">{{ r[k] }}</span>
+          {% elif k == 'stok' and r[k] <= 10 %}<strong style="color:var(--merah)">{{ r[k] }}</strong>
+          {% else %}{{ r[k] if r[k] is not none else '-' }}{% endif %}
+        </td>
+      {% endfor %}
+      <td class="aksi">
+        <a class="btn kecil abu" href="{{ url_for('edit', entitas=key, id=r['id']) }}">Edit</a>
+        {% if role == 'admin' %}
+        <form method="post" action="{{ url_for('hapus', entitas=key, id=r['id']) }}" onsubmit="return confirm('Yakin hapus data ini?')">
+          <button class="btn kecil merah" type="submit">Hapus</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="{{ cfg.kolom|length + 1 }}" class="kosong">Belum ada data.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

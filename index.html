@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>Layanan Kesehatan Digital, Kapan Saja</h1>
+  <p>Daftar berobat online, cek jadwal dokter, dan kelola data klinik dalam satu sistem berbasis cloud.</p>
+  <a class="btn besar" href="{{ url_for('daftar_online') }}">Daftar Berobat Sekarang</a>
+</section>
+
+<div class="wrap">
+  {% with pesan = get_flashed_messages(with_categories=true) %}
+    {% for kat, isi in pesan %}<div class="flash {{ kat }}">{{ isi }}</div>{% endfor %}
+  {% endwith %}
+
+  <section class="fitur">
+    <div class="grid g3">
+      <div class="card"><div class="ikon">☁️</div><h2>Berbasis Cloud</h2><p class="sub">Data tersimpan terpusat dan dapat diakses dari mana saja.</p></div>
+      <div class="card"><div class="ikon">📅</div><h2>Pendaftaran Online</h2><p class="sub">Tanpa antre, pilih dokter dan jam sesuai kebutuhan.</p></div>
+      <div class="card"><div class="ikon">📋</div><h2>Rekam Medis Digital</h2><p class="sub">Riwayat pemeriksaan pasien tercatat rapi dan aman.</p></div>
+    </div>
+  </section>
+
+  <h2>Dokter Kami</h2>
+  <div class="grid g3">
+    {% for d in dokter %}
+    <div class="card">
+      <strong>{{ d.nama }}</strong><br>
+      <span class="badge b-Dikonfirmasi">{{ d.spesialis }}</span>
+      <p class="sub" style="margin:10px 0 0">🕒 {{ d.jadwal_praktik }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="footer">© 2026 Klinik Sehat Cloud — Tugas Sistem Informasi Manajemen</div>
+{% endblock %}

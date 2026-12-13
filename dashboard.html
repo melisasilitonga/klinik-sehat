@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block judul %}Dashboard - Klinik Sehat Cloud{% endblock %}
+{% block konten %}
+<h1>Dashboard</h1>
+<p class="sub">Ringkasan aktivitas klinik hari ini.</p>
+
+<div class="grid g3" style="margin-bottom:20px">
+  <div class="card stat"><div class="angka">{{ stat.total_pasien }}</div><div class="label">Total Pasien</div></div>
+  <div class="card stat"><div class="angka">{{ stat.total_dokter }}</div><div class="label">Dokter</div></div>
+  <div class="card stat"><div class="angka">{{ stat.janji_hari_ini }}</div><div class="label">Janji Hari Ini</div></div>
+  <div class="card stat"><div class="angka">{{ stat.janji_menunggu }}</div><div class="label">Menunggu Konfirmasi</div></div>
+  <div class="card stat"><div class="angka">{{ stat.total_rekam_medis }}</div><div class="label">Rekam Medis</div></div>
+  <div class="card stat"><div class="angka" style="color:var(--kuning)">{{ stat.obat_menipis }}</div><div class="label">Obat Hampir Habis</div></div>
+</div>
+
+<div class="grid g2">
+  <div class="card">
+    <h2>Janji Temu Hari Ini</h2>
+    <div class="tabel-wrap"><table>
+      <tr><th>Jam</th><th>Pasien</th><th>Dokter</th><th>Status</th></tr>
+      {% for j in janji_hari_ini %}
+      <tr><td>{{ j.jam }}</td><td>{{ j.pasien }}</td><td>{{ j.dokter }}</td><td><span class="badge b-{{ j.status }}">{{ j.status }}</span></td></tr>
+      {% else %}<tr><td colspan="4" class="kosong">Tidak ada janji hari ini.</td></tr>{% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h2>Stok Obat Menipis (≤ 10)</h2>
+    <div class="tabel-wrap"><table>
+      <tr><th>Obat</th><th>Stok</th></tr>
+      {% for o in obat_menipis %}
+      <tr><td>{{ o.nama_obat }}</td><td><strong style="color:var(--merah)">{{ o.stok }}</strong> {{ o.satuan }}</td></tr>
+      {% else %}<tr><td colspan="2" class="kosong">Semua stok aman.</td></tr>{% endfor %}
+    </table></div>
+    <h2 style="margin-top:20px">Janji per Status</h2>
+    {% for s in per_status %}<span class="badge b-{{ s.status }}" style="margin-right:6px">{{ s.status }}: {{ s.jumlah }}</span>{% endfor %}
+  </div>
+</div>
+{% endblock %}

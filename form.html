@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block judul %}{{ mode }} {{ cfg.judul }} - Klinik Sehat Cloud{% endblock %}
+{% block konten %}
+<h1>{{ mode }} {{ cfg.judul }}</h1>
+<p class="sub">Kolom bertanda * wajib diisi.</p>
+
+<form method="post" class="card form-card">
+  {% for f in field %}
+    <label>{{ f.label }}{{ ' *' if f.wajib }}</label>
+    {% set nilai = data[f.nama] if data and f.nama in data.keys() else '' %}
+    {% if f.tipe == 'select' %}
+      <select name="{{ f.nama }}" {{ 'required' if f.wajib }}>
+        {% for v, label in f.opsi %}
+          <option value="{{ v }}" {{ 'selected' if nilai|string == v|string }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    {% elif f.tipe == 'textarea' %}
+      <textarea name="{{ f.nama }}" {{ 'required' if f.wajib }}>{{ nilai if nilai is not none else '' }}</textarea>
+    {% else %}
+      <input type="{{ f.tipe }}" name="{{ f.nama }}" value="{{ nilai if nilai is not none else '' }}" {{ 'required' if f.wajib }}>
+    {% endif %}
+  {% endfor %}
+  <p style="margin-top:20px">
+    <button class="btn" type="submit">Simpan</button>
+    <a class="btn abu" href="{{ url_for('daftar', entitas=key) }}">Batal</a>
+  </p>
+</form>
+{% endblock %}

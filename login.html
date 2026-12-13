@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block judul %}Login - Klinik Sehat Cloud{% endblock %}
+{% block body %}
+<div class="wrap">
+  <div class="login-box card">
+    <h1>Login Petugas</h1>
+    <p class="sub">Masuk untuk mengelola data klinik.</p>
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% for kat, isi in pesan %}<div class="flash {{ kat }}">{{ isi }}</div>{% endfor %}
+    {% endwith %}
+    <form method="post">
+      <label>Username</label><input name="username" required autofocus>
+      <label>Password</label><input type="password" name="password" required>
+      <p><button class="btn" style="width:100%" type="submit">Masuk</button></p>
+    </form>
+    <p class="sub" style="font-size:.82rem">Akun demo: <code>admin / admin123</code> atau <code>petugas / petugas123</code></p>
+  </div>
+</div>
+{% endblock %}

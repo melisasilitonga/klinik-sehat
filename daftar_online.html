@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block judul %}Pendaftaran Online - Klinik Sehat Cloud{% endblock %}
+{% block body %}
+<div class="wrap">
+  <h1>Pendaftaran Pasien Online</h1>
+  <p class="sub">Isi formulir berikut, petugas kami akan mengkonfirmasi jadwal Anda.</p>
+  {% with pesan = get_flashed_messages(with_categories=true) %}
+    {% for kat, isi in pesan %}<div class="flash {{ kat }}">{{ isi }}</div>{% endfor %}
+  {% endwith %}
+
+  <form method="post" class="card form-card">
+    <label>Nama Lengkap *</label><input name="nama" required>
+    <label>NIK</label><input name="nik" maxlength="16" placeholder="16 digit (opsional)">
+    <label>Tanggal Lahir *</label><input type="date" name="tgl_lahir" required>
+    <label>Jenis Kelamin *</label>
+    <select name="jenis_kelamin" required><option>Laki-laki</option><option>Perempuan</option></select>
+    <label>No. Telepon *</label><input name="telepon" required>
+    <label>Alamat</label><textarea name="alamat"></textarea>
+    <hr style="border:0;border-top:1px solid var(--garis);margin:20px 0 0">
+    <label>Pilih Dokter *</label>
+    <select name="dokter_id" required>
+      {% for d in dokter %}<option value="{{ d.id }}">{{ d.nama }} — {{ d.spesialis }} ({{ d.jadwal_praktik }})</option>{% endfor %}
+    </select>
+    <label>Tanggal Kunjungan *</label><input type="date" name="tanggal" required>
+    <label>Jam *</label><input type="time" name="jam" required>
+    <label>Keluhan</label><textarea name="keluhan"></textarea>
+    <p><button class="btn besar" type="submit">Kirim Pendaftaran</button></p>
+  </form>
+</div>
+{% endblock %}
